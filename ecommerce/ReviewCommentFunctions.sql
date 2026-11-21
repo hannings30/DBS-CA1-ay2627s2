@@ -305,3 +305,43 @@ BEGIN
     ORDER BY c.created_at, c.id;
 END;
 $$;
+
+CREATE OR REPLACE FUNCTION public.delete_comment(
+    p_comment_id INTEGER,
+    p_member_id INTEGER
+)
+RETURNS INTEGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_comment_count INTEGER;
+    v_reply_count INTEGER;
+BEGIN
+    IF p_comment_id IS NULL OR p_member_id IS NULL THEN
+        RAISE EXCEPTION 'Comment and member are required.';
+    END IF;
+
+    SELECT COUNT(*) INTO v_comment_count
+    FROM public.comment
+    WHERE id = p_comment_id
+      AND member_id = p_member_id;
+
+    IF v_comment_count = 0 THEN
+        RAISE EXCEPTION 'Comment not found or does not belong to this member.';
+    END IF;
+
+    SELECT COUNT(*) INTO v_reply_count
+    FROM public.comment
+    WHERE parent_comment_id = p_comment_id;
+
+    IF v_reply_count > 0 THEN
+        RAISE EXCEPTION 'Delete the replies before deleting this comment.';
+    END IF;
+
+    DELETE FROM public.comment
+    WHERE id = p_comment_id
+      AND member_id = p_member_id;
+
+    RETURN p_comment_id;
+END;
+$$;
