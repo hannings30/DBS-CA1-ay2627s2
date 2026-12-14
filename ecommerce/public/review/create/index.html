@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Write a Review - HydroMax Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/product/retrieve">💧 HydroMax Shop</a>
+    <div class="nav-actions">
+      <span>Welcome, <strong id="navUsername">User</strong></span>
+      <button type="button" class="logout-button" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <a class="back-link" href="/product/retrieve">← Back to products</a>
+    <section class="review-card">
+      <p class="eyebrow">PRODUCT REVIEW</p>
+      <h1>Write a Review</h1>
+      <p class="product-label">Product: <strong id="productName">Loading...</strong></p>
+      <p class="guidance">Share your experience with this product. Reviews are available after a completed order.</p>
+
+      <div id="message" class="message hidden" role="status"></div>
+
+      <form id="reviewForm">
+        <label for="rating">Rating</label>
+        <select id="rating" name="rating" required>
+          <option value="">Choose a rating</option>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Good</option>
+          <option value="3">3 - Average</option>
+          <option value="2">2 - Poor</option>
+          <option value="1">1 - Very poor</option>
+        </select>
+
+        <label for="reviewText">Your review</label>
+        <textarea id="reviewText" name="reviewText" rows="6" maxlength="2000" required placeholder="What did you think of this product?"></textarea>
+
+        <button id="submitButton" type="submit">Submit Review</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

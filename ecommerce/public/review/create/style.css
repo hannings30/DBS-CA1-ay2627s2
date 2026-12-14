@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f3f7fb;
+  color: #172b4d;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  min-height: 64px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #176b9c;
+  color: #fff;
+}
+
+.brand {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.logout-button,
+form button {
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 16px;
+  color: #fff;
+  background: #247e9b;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.logout-button {
+  padding: 8px 12px;
+  background: #ffffff2b;
+}
+
+.page-wrap {
+  width: min(680px, calc(100% - 32px));
+  margin: 36px auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 0 0 16px 2px;
+  color: #176b9c;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.review-card {
+  padding: 30px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 28px #1a49631a;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #278398;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 27px;
+}
+
+.product-label {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #eff7fa;
+}
+
+.guidance {
+  color: #5d6e7e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+label {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd7e1;
+  border-radius: 7px;
+  color: #172b4d;
+  background: #fff;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+form button {
+  margin-top: 10px;
+  background: linear-gradient(90deg, #2477ad, #278b82);
+}
+
+form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.message {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.message.success {
+  color: #155724;
+  background: #d4edda;
+}
+
+.message.error {
+  color: #842029;
+  background: #f8d7da;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .review-card {
+    padding: 22px 18px;
+  }
+}

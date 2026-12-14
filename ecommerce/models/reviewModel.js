@@ -1,0 +1,17 @@
+const { query } = require("../config/database");
+
+const createReview = async (memberId, productId, rating, reviewText) => {
+  const result = await query(
+    `SELECT public.create_review(
+       $1::INTEGER,
+       $2::INTEGER,
+       $3::SMALLINT,
+       $4::TEXT
+     ) AS review_id`,
+    [memberId, productId, rating, reviewText]
+  );
+
+  return result.rows[0].reviewId;
+};
+
+module.exports = { createReview };
