@@ -14,4 +14,13 @@ const createReview = async (memberId, productId, rating, reviewText) => {
   return result.rows[0].reviewId;
 };
 
-module.exports = { createReview };
+const getMemberReviews = async (memberId) => {
+  const result = await query(
+    "SELECT * FROM public.get_reviews($1::INTEGER)",
+    [memberId]
+  );
+
+  return result.rows;
+};
+
+module.exports = { createReview, getMemberReviews };

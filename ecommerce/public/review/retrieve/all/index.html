@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Reviews - HydroMax Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/product/retrieve">💧 HydroMax Shop</a>
+    <div class="nav-actions">
+      <span>Welcome, <strong id="navUsername">User</strong></span>
+      <a href="/product/retrieve">Products</a>
+      <button type="button" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h1>My Reviews</h1>
+        <p>Reviews you have written for products.</p>
+      </div>
+      <a class="write-link" href="/product/retrieve">Browse products</a>
+    </div>
+
+    <div id="message" class="message hidden" role="status"></div>
+    <p id="reviewCount" class="review-count">Loading your reviews...</p>
+    <section id="reviewList" class="review-list" aria-live="polite"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

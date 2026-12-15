@@ -1,5 +1,15 @@
 const reviewModel = require("../models/reviewModel");
 
+const getMyReviews = async (req, res) => {
+  try {
+    const reviews = await reviewModel.getMemberReviews(req.user.id);
+    return res.json({ success: true, reviews });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ success: false, message: "Could not load your reviews." });
+  }
+};
+
 const createReview = async (req, res) => {
   const memberId = req.user.id;
   const productId = Number(req.body.productId);
@@ -30,4 +40,4 @@ const createReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview };
+module.exports = { createReview, getMyReviews };
