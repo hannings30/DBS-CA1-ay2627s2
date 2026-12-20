@@ -39,6 +39,25 @@ const updateReview = async (req, res) => {
   }
 };
 
+const deleteReview = async (req, res) => {
+  const reviewId = Number(req.params.id);
+
+  if (!Number.isInteger(reviewId) || reviewId < 1) {
+    return res.status(400).json({ success: false, message: "Choose a valid review." });
+  }
+
+  try {
+    const deletedReviewId = await reviewModel.deleteReview(reviewId, req.user.id);
+    return res.json({ success: true, message: "Review deleted successfully.", reviewId: deletedReviewId });
+  } catch (err) {
+    console.error(err);
+    if (err.code === "P0001") {
+      return res.status(403).json({ success: false, message: err.message });
+    }
+    return res.status(500).json({ success: false, message: "Could not delete the review." });
+  }
+};
+
 const createReview = async (req, res) => {
   const memberId = req.user.id;
   const productId = Number(req.body.productId);
@@ -69,4 +88,4 @@ const createReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview, getMyReviews, updateReview };
+module.exports = { createReview, getMyReviews, updateReview, deleteReview };

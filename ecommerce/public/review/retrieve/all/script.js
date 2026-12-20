@@ -81,7 +81,12 @@ function renderReviews(reviews) {
     editButton.className = "edit-button";
     editButton.textContent = "Edit review";
     editButton.addEventListener("click", () => showEditForm(card, review));
-    actions.appendChild(editButton);
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-button";
+    deleteButton.textContent = "Delete review";
+    deleteButton.addEventListener("click", () => deleteReview(review.reviewId));
+    actions.append(editButton, deleteButton);
 
     meta.append(rating, reviewId, updated);
     card.append(title, meta, text, actions);
@@ -173,6 +178,34 @@ function showPageMessage(text, type) {
   const message = document.getElementById("message");
   message.textContent = text;
   message.className = `message ${type}`;
+}
+
+async function deleteReview(reviewId) {
+  const confirmed = window.confirm("Delete this review? Its comments will also be deleted.");
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch(`/api/review/${reviewId}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+    });
+    const data = await response.json();
+
+    if (response.status === 401) {
+      localStorage.clear();
+      window.location.href = "/auth/login";
+      return;
+    }
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Could not delete the review.");
+    }
+
+    await loadReviews();
+    showPageMessage("Your review was deleted successfully.", "success");
+  } catch (err) {
+    showPageMessage(err.message || "Could not delete the review.", "error");
+  }
 }
 
 function logout() {

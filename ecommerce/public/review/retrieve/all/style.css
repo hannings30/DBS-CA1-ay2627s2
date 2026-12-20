@@ -140,6 +140,7 @@ h1 {
 }
 
 .edit-button,
+.delete-button,
 .cancel-button {
   border: 0;
   border-radius: 7px;
@@ -148,6 +149,10 @@ h1 {
   background: #247e9b;
   cursor: pointer;
   font-weight: 700;
+}
+
+.delete-button {
+  background: #b33a46;
 }
 
 .cancel-button {
