@@ -10,6 +10,21 @@ const getMyReviews = async (req, res) => {
   }
 };
 
+const getProductReviewThreads = async (req, res) => {
+  const productId = Number(req.params.productId);
+  if (!Number.isInteger(productId) || productId < 1) {
+    return res.status(400).json({ success: false, message: "Choose a valid product." });
+  }
+
+  try {
+    const reviews = await reviewModel.getProductReviewThreads(productId);
+    return res.json({ success: true, reviews });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ success: false, message: "Could not load the product reviews." });
+  }
+};
+
 const updateReview = async (req, res) => {
   const reviewId = Number(req.params.id);
   const rating = Number(req.body.rating);
@@ -88,4 +103,4 @@ const createReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview, getMyReviews, updateReview, deleteReview };
+module.exports = { createReview, getMyReviews, getProductReviewThreads, updateReview, deleteReview };

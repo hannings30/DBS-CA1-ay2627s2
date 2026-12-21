@@ -275,6 +275,23 @@ body {
   transform: translateY(-1px);
 }
 
+.btn-discussion {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px;
+  border: 1px solid #2b7892;
+  border-radius: 8px;
+  color: #21667b;
+  background: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-discussion:hover {
+  background: #f0f8fa;
+}
+
 /* Skeleton */
 .skeleton {
   background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
