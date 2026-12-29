@@ -3,7 +3,7 @@ const adminModel = require("../models/adminModel");
 const getSalesOrderSummary = async (req, res) => {
   const { startDate, endDate, productCategory, sortBy, gender, status } = req.query;
   const datePattern = /^\d{4}-\d{2}-\d{2}$/;
-  const allowedSorts = ["order_date", "total_amount", "customer_name", "status"];
+  const allowedSorts = ["total_revenue", "units_sold", "order_count", "product_name"];
   const allowedGenders = ["M", "F"];
   const allowedStatuses = ["COMPLETED", "PACKING", "CANCELLED"];
 
@@ -32,7 +32,7 @@ const getSalesOrderSummary = async (req, res) => {
       startDate: startDate || null,
       endDate: endDate || null,
       productCategory: productCategory || null,
-      sortBy: sortBy || "order_date",
+      sortBy: sortBy || "total_revenue",
       gender: gender || null,
       status: status || null,
     });

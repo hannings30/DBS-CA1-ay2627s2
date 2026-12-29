@@ -41,7 +41,7 @@ async function loadSummary() {
 
     renderTable(data.rows);
     updateStatCards(data.rows);
-    document.getElementById("resultCount").textContent = `${data.rows.length} order items`;
+    document.getElementById("resultCount").textContent = `${data.rows.length} products summarized`;
   } catch (err) {
     clearTable();
     showMessage(message, err.message, "error");
@@ -54,7 +54,7 @@ function renderTable(rows) {
   if (rows.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="10" class="table-placeholder">
+        <td colspan="6" class="table-placeholder">
           <div class="placeholder-content"><p>No matching orders found.</p></div>
         </td>
       </tr>`;
@@ -63,45 +63,29 @@ function renderTable(rows) {
 
   tbody.innerHTML = rows.map((row) => `
     <tr>
-      <td>${escapeHtml(row.orderId)}</td>
-      <td>${escapeHtml(new Date(row.orderDate).toLocaleString("en-SG"))}</td>
-      <td>${escapeHtml(row.customerName || "Guest")}</td>
-      <td>${escapeHtml(row.gender || "-")}</td>
+      <td>${escapeHtml(row.productId)}</td>
       <td>${escapeHtml(row.productName)}</td>
       <td>${escapeHtml(row.category)}</td>
-      <td>${escapeHtml(row.quantity)}</td>
-      <td>${formatCurrency(row.unitPrice)}</td>
-      <td>${formatCurrency(row.totalAmount)}</td>
-      <td>${escapeHtml(row.status || "-")}</td>
+      <td>${escapeHtml(row.orderCount)}</td>
+      <td>${escapeHtml(row.unitsSold)}</td>
+      <td>${formatCurrency(row.productRevenue)}</td>
     </tr>`).join("");
 }
 
 function updateStatCards(rows) {
-  const orderTotals = new Map();
-  const customers = new Set();
-  let totalRevenue = 0;
+  const summary = rows[0] || {};
 
-  rows.forEach((row) => {
-    const lineTotal = Number(row.totalAmount) || 0;
-    totalRevenue += lineTotal;
-    orderTotals.set(row.orderId, (orderTotals.get(row.orderId) || 0) + lineTotal);
-    if (row.customerName) customers.add(row.customerName);
-  });
-
-  const totalOrders = orderTotals.size;
-  const averageOrder = totalOrders === 0 ? 0 : totalRevenue / totalOrders;
-
-  document.getElementById("statTotalOrders").textContent = totalOrders;
-  document.getElementById("statTotalRevenue").textContent = formatCurrency(totalRevenue);
-  document.getElementById("statTotalCustomers").textContent = customers.size;
-  document.getElementById("statAvgOrder").textContent = formatCurrency(averageOrder);
+  document.getElementById("statTotalOrders").textContent = Number(summary.totalOrders) || 0;
+  document.getElementById("statTotalRevenue").textContent = formatCurrency(summary.totalRevenue);
+  document.getElementById("statTotalCustomers").textContent = Number(summary.totalCustomers) || 0;
+  document.getElementById("statAvgOrder").textContent = formatCurrency(summary.averageOrderValue);
 }
 
 function clearTable() {
   document.getElementById("resultCount").textContent = "No data loaded";
   document.getElementById("summaryTableBody").innerHTML = `
     <tr>
-      <td colspan="10" class="table-placeholder">
+      <td colspan="6" class="table-placeholder">
         <div class="placeholder-content"><p>Unable to load order data.</p></div>
       </td>
     </tr>`;
@@ -116,7 +100,7 @@ function resetFilters() {
   document.getElementById("startDate").value = "";
   document.getElementById("endDate").value = "";
   document.getElementById("productCategory").value = "";
-  document.getElementById("sortBy").value = "order_date";
+  document.getElementById("sortBy").value = "total_revenue";
   document.getElementById("genderFilter").value = "";
   document.getElementById("statusFilter").value = "";
   loadSummary();
@@ -124,18 +108,18 @@ function resetFilters() {
 
 function exportCSV() {
   const rows = Array.from(document.querySelectorAll("#summaryTableBody tr"));
-  const dataRows = rows.filter((row) => row.cells.length === 10);
+  const dataRows = rows.filter((row) => row.cells.length === 6);
 
   if (dataRows.length === 0) return;
 
   const csv = [
-    ["Order ID", "Order Date", "Customer Name", "Gender", "Product Name", "Category", "Quantity", "Unit Price", "Total Amount", "Status"],
+    ["Product ID", "Product Name", "Category", "Orders", "Units Sold", "Product Revenue"],
     ...dataRows.map((row) => Array.from(row.cells, (cell) => cell.textContent.trim())),
   ].map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\r\n");
 
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-  link.download = "sales-order-summary.csv";
+  link.download = "sales-by-product-summary.csv";
   link.click();
   URL.revokeObjectURL(link.href);
 }
