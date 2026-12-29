@@ -292,6 +292,104 @@ body {
   background: #f0f8fa;
 }
 
+.product-discussion {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #e2eaf0;
+  border-radius: 9px;
+  background: #f8fbfd;
+}
+
+.product-discussion h3 {
+  margin-bottom: 12px;
+  color: #1a1a2e;
+  font-size: 0.95rem;
+}
+
+.discussion-review {
+  padding: 12px 0;
+  border-top: 1px solid #e2eaf0;
+}
+
+.discussion-review h4 {
+  margin-bottom: 6px;
+  color: #1b6ca8;
+  font-size: 0.88rem;
+}
+
+.discussion-review h5 {
+  margin: 12px 0 6px;
+  font-size: 0.82rem;
+}
+
+.discussion-review > p,
+.discussion-comment p,
+.discussion-empty {
+  margin: 6px 0;
+  color: #596b7b;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.discussion-comment {
+  margin: 8px 0 8px 10px;
+  padding-left: 10px;
+  border-left: 2px solid #c8dce8;
+}
+
+.discussion-comment strong {
+  color: #34495e;
+  font-size: 0.8rem;
+}
+
+.discussion-action {
+  margin: 3px 5px 3px 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: #247e9b;
+  cursor: pointer;
+  font-size: 0.76rem;
+}
+
+.discussion-action:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.delete-comment-action {
+  background: #b33a46;
+}
+
+.discussion-form {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0;
+}
+
+.discussion-form textarea {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px;
+  border: 1px solid #ccd7e1;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.82rem;
+  resize: vertical;
+}
+
+.discussion-error {
+  color: #842029;
+  font-size: 0.78rem;
+}
+
+.product-discussion.hidden {
+  display: none;
+}
+
 /* Skeleton */
 .skeleton {
   background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
