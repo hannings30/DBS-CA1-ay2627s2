@@ -7,9 +7,8 @@ This project adds product reviews, comments, and an admin sales order summary to
 1. Restore the starter `ecommerce` database using the CA1 setup instructions.
 2. Open pgAdmin and connect to the restored `ecommerce` database.
 3. Run `ecommerce/CreateReviewCommentTables.sql` to create the review and comment tables.
-4. Run `ecommerce/ReviewCommentFunctions.sql` to create the review and comment functions.
-5. Run `ecommerce/SaleOrderSummaryFunction.sql` to create the order summary function.
-6. Create an `ecommerce/.env` file with the database and server settings:
+4. Run `ecommerce/functions_&_stored_procedures.sql` to create the review, comment, and sales summary functions. The individual source files are also available if you want to run them separately.
+5. Create an `ecommerce/.env` file with the database and server settings:
 
    ```text
    PORT=3000
@@ -22,7 +21,7 @@ This project adds product reviews, comments, and an admin sales order summary to
    JWT_EXPIRES_IN=24h
    ```
 
-7. In a terminal, run the app:
+6. In a terminal, run the app:
 
    ```text
    cd ecommerce
@@ -30,7 +29,7 @@ This project adds product reviews, comments, and an admin sales order summary to
    npm run dev
    ```
 
-8. Open `http://localhost:3000` in a browser and log in.
+7. Open `http://localhost:3000` in a browser and log in.
 
 ## Features
 
@@ -42,7 +41,7 @@ This project adds product reviews, comments, and an admin sales order summary to
 
 ### Comments
 
-- Members can add comments to reviews and reply to comments.
+- Members can open a product card's discussion to add comments to reviews and reply to comments.
 - A review author cannot add a top-level comment to their own review. They can reply to another member's comment.
 - Members can delete their own comments. A comment with replies must have those replies deleted first.
 
@@ -54,18 +53,18 @@ This project adds product reviews, comments, and an admin sales order summary to
 
 ## Database functions
 
-`ReviewCommentFunctions.sql` defines:
+`functions_&_stored_procedures.sql` is the consolidated export for the assignment submission. It defines:
 
 - `create_review`, `get_reviews`, `update_review`, and `delete_review`
 - `create_comment`, `get_comments`, and `delete_comment`
 
-`SaleOrderSummaryFunction.sql` defines `get_sale_order_summary` for the admin dashboard.
+`ReviewCommentFunctions.sql` and `SaleOrderSummaryFunction.sql` are the individual source files for these functions.
 
 ## Demo checklist
 
 1. Log in as a member with a completed order and create a review for one of its products.
 2. Open **My Reviews**, edit the review, and delete a review created for testing.
-3. Log in as a different member and open a product's **Read Reviews and Comments** page.
+3. Log in as a different member and open a product card's **Read Reviews and Comments** section.
 4. Add a top-level comment, then log in as the review author and reply to it.
 5. Delete a comment that you wrote. Delete replies before deleting their parent comment.
 6. Log in as an admin and open the Sales Order Summary page. Show the filters, summary cards, and CSV export.
