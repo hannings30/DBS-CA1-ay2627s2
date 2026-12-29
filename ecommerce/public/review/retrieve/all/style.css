@@ -142,6 +142,7 @@ h1 {
 .edit-button,
 .delete-button,
 .cancel-button {
+  display: inline-block;
   border: 0;
   border-radius: 7px;
   padding: 9px 14px;
@@ -149,6 +150,7 @@ h1 {
   background: #247e9b;
   cursor: pointer;
   font-weight: 700;
+  text-decoration: none;
 }
 
 .delete-button {
@@ -158,36 +160,6 @@ h1 {
 .cancel-button {
   color: #34495e;
   background: #e8eef3;
-}
-
-.review-edit-form {
-  display: grid;
-  gap: 9px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid #e4ebf1;
-}
-
-.review-edit-form label {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.review-edit-form select,
-.review-edit-form textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccd7e1;
-  border-radius: 7px;
-  color: #172b4d;
-  background: #fff;
-  font: inherit;
-}
-
-.edit-message.error {
-  margin: 0;
-  color: #842029;
-  font-size: 13px;
 }
 
 .empty-state {

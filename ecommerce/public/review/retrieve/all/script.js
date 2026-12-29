@@ -29,6 +29,15 @@ async function loadReviews() {
     }
 
     renderReviews(data.reviews);
+    const result = new URLSearchParams(window.location.search).get("message");
+    if (result === "updated" || result === "deleted") {
+      const message = document.getElementById("message");
+      message.textContent = result === "updated"
+        ? "Your review was updated successfully."
+        : "Your review was deleted successfully.";
+      message.className = "message success";
+      window.history.replaceState({}, "", window.location.pathname);
+    }
   } catch (err) {
     document.getElementById("reviewCount").textContent = "Reviews could not be loaded.";
     message.textContent = err.message || "Could not load your reviews.";
@@ -76,136 +85,20 @@ function renderReviews(reviews) {
 
     const actions = document.createElement("div");
     actions.className = "review-actions";
-    const editButton = document.createElement("button");
-    editButton.type = "button";
+    const editButton = document.createElement("a");
     editButton.className = "edit-button";
     editButton.textContent = "Edit review";
-    editButton.addEventListener("click", () => showEditForm(card, review));
-    const deleteButton = document.createElement("button");
-    deleteButton.type = "button";
+    editButton.href = `/review/update?id=${encodeURIComponent(review.reviewId)}`;
+    const deleteButton = document.createElement("a");
     deleteButton.className = "delete-button";
     deleteButton.textContent = "Delete review";
-    deleteButton.addEventListener("click", () => deleteReview(review.reviewId));
+    deleteButton.href = `/review/delete?id=${encodeURIComponent(review.reviewId)}`;
     actions.append(editButton, deleteButton);
 
     meta.append(rating, reviewId, updated);
     card.append(title, meta, text, actions);
     reviewList.appendChild(card);
   });
-}
-
-function showEditForm(card, review) {
-  if (card.querySelector(".review-edit-form")) return;
-
-  const form = document.createElement("form");
-  form.className = "review-edit-form";
-
-  const ratingLabel = document.createElement("label");
-  ratingLabel.textContent = "Rating";
-  const ratingSelect = document.createElement("select");
-  ratingSelect.required = true;
-  for (let value = 5; value >= 1; value -= 1) {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = `${value} / 5`;
-    ratingSelect.appendChild(option);
-  }
-  ratingSelect.value = review.rating;
-
-  const textLabel = document.createElement("label");
-  textLabel.textContent = "Review text";
-  const textArea = document.createElement("textarea");
-  textArea.rows = 4;
-  textArea.required = true;
-  textArea.maxLength = 2000;
-  textArea.value = review.reviewText;
-
-  const formMessage = document.createElement("p");
-  formMessage.className = "edit-message hidden";
-
-  const buttons = document.createElement("div");
-  buttons.className = "edit-actions";
-  const saveButton = document.createElement("button");
-  saveButton.type = "submit";
-  saveButton.className = "edit-button";
-  saveButton.textContent = "Save changes";
-  const cancelButton = document.createElement("button");
-  cancelButton.type = "button";
-  cancelButton.className = "cancel-button";
-  cancelButton.textContent = "Cancel";
-  cancelButton.addEventListener("click", () => form.remove());
-  buttons.append(saveButton, cancelButton);
-
-  form.append(ratingLabel, ratingSelect, textLabel, textArea, formMessage, buttons);
-  card.appendChild(form);
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    saveButton.disabled = true;
-
-    try {
-      const response = await fetch(`/api/review/${review.reviewId}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-        body: JSON.stringify({ rating: Number(ratingSelect.value), reviewText: textArea.value.trim() }),
-      });
-      const data = await response.json();
-
-      if (response.status === 401 || response.status === 403) {
-        localStorage.clear();
-        window.location.href = "/auth/login";
-        return;
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Could not update the review.");
-      }
-
-      await loadReviews();
-      showPageMessage("Your review was updated successfully.", "success");
-    } catch (err) {
-      formMessage.textContent = err.message || "Could not update the review.";
-      formMessage.className = "edit-message error";
-    } finally {
-      saveButton.disabled = false;
-    }
-  });
-}
-
-function showPageMessage(text, type) {
-  const message = document.getElementById("message");
-  message.textContent = text;
-  message.className = `message ${type}`;
-}
-
-async function deleteReview(reviewId) {
-  const confirmed = window.confirm("Delete this review? Its comments will also be deleted.");
-  if (!confirmed) return;
-
-  try {
-    const response = await fetch(`/api/review/${reviewId}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-    });
-    const data = await response.json();
-
-    if (response.status === 401) {
-      localStorage.clear();
-      window.location.href = "/auth/login";
-      return;
-    }
-
-    if (!response.ok || !data.success) {
-      throw new Error(data.message || "Could not delete the review.");
-    }
-
-    await loadReviews();
-    showPageMessage("Your review was deleted successfully.", "success");
-  } catch (err) {
-    showPageMessage(err.message || "Could not delete the review.", "error");
-  }
 }
 
 function logout() {
