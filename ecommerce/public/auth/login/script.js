@@ -1,4 +1,4 @@
-// public/auth/login/script.js
+// Handles login form submissions.
 
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -13,7 +13,6 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     return;
   }
 
-  // Disable button to prevent double submit
   submitBtn.disabled = true;
   submitBtn.textContent = "Logging in...";
 
@@ -24,7 +23,6 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
       body: JSON.stringify({ username, password }),
     });
 
-    // Check if response is ok
     if (!res.ok && res.status !== 401) {
       showMessage(msgEl, `Server error: ${res.status} ${res.statusText}`, "error");
       submitBtn.disabled = false;

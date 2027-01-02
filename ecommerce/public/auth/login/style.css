@@ -22,7 +22,7 @@ body {
   gap: 20px;
 }
 
-/* Brand */
+
 .brand {
   text-align: center;
   color: #fff;
@@ -45,7 +45,7 @@ body {
   margin-top: 4px;
 }
 
-/* Login Card */
+
 .card {
   background: #fff;
   border-radius: 12px;
@@ -133,7 +133,7 @@ input:focus {
   text-decoration: underline;
 }
 
-/* Message */
+
 .message {
   padding: 11px 14px;
   border-radius: 8px;
@@ -158,7 +158,7 @@ input:focus {
   display: none;
 }
 
-/* Credentials Panel */
+
 .credentials-panel {
   background: rgba(255,255,255,0.12);
   border: 1px solid rgba(255,255,255,0.25);

@@ -57,6 +57,7 @@ This project adds product reviews, comments, and an admin sales order summary to
 
 - `create_review`, `get_reviews`, `update_review`, and `delete_review`
 - `create_comment`, `get_comments`, and `delete_comment`
+- `get_sale_order_summary`
 
 `ReviewCommentFunctions.sql` and `SaleOrderSummaryFunction.sql` are the individual source files for these functions.
 

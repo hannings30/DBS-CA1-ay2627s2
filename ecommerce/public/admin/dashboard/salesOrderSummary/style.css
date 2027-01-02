@@ -13,7 +13,7 @@ body {
   flex-direction: column;
 }
 
-/* ── Navbar ── */
+
 .navbar {
   background: linear-gradient(135deg, #1a1a2e, #16213e);
   padding: 0 28px;
@@ -62,13 +62,13 @@ body {
 
 .btn-logout:hover { background: rgba(255,255,255,0.22); }
 
-/* ── Layout ── */
+
 .dashboard-layout {
   display: flex;
   flex: 1;
 }
 
-/* ── Sidebar ── */
+
 .sidebar {
   width: 220px;
   background: #1a1a2e;
@@ -123,14 +123,14 @@ body {
 
 .sidebar-item-icon { font-size: 1rem; }
 
-/* ── Main Content ── */
+
 .dashboard-main {
   flex: 1;
   padding: 28px;
   overflow-x: auto;
 }
 
-/* ── Page Title Bar ── */
+
 .page-title-bar {
   display: flex;
   justify-content: space-between;
@@ -164,7 +164,7 @@ body {
 
 .btn-export:hover { background: #235f60; }
 
-/* ── Stat Cards ── */
+
 .stat-cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -207,7 +207,7 @@ body {
   font-weight: 500;
 }
 
-/* ── Filter Panel ── */
+
 .filter-panel {
   background: #fff;
   border-radius: 12px;
@@ -310,7 +310,7 @@ body {
   transform: translateY(0);
 }
 
-/* ── Message ── */
+
 .message {
   padding: 12px 16px;
   border-radius: 8px;
@@ -333,7 +333,7 @@ body {
 
 .hidden { display: none; }
 
-/* ── Table Panel ── */
+
 .table-panel {
   background: #fff;
   border-radius: 12px;
@@ -404,7 +404,7 @@ body {
   border-bottom: none;
 }
 
-/* Status badges */
+
 .status-badge {
   display: inline-block;
   padding: 3px 10px;
@@ -429,7 +429,7 @@ body {
   color: #721c24;
 }
 
-/* Table placeholder */
+
 .table-placeholder {
   text-align: center;
   padding: 60px 20px;
@@ -448,7 +448,7 @@ body {
   opacity: 0.4;
 }
 
-/* Loading rows */
+
 .loading-row td {
   padding: 14px 16px;
 }
@@ -466,7 +466,7 @@ body {
   100% { background-position: -200% 0; }
 }
 
-/* Footer */
+
 .footer {
   background: #1a1a2e;
   color: rgba(255,255,255,0.4);
@@ -475,7 +475,7 @@ body {
   font-size: 0.78rem;
 }
 
-/* Responsive */
+
 @media (max-width: 1024px) {
   .stat-cards { grid-template-columns: repeat(2, 1fr); }
   .filter-grid { grid-template-columns: repeat(2, 1fr); }

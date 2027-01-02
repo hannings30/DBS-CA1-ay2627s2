@@ -1,16 +1,10 @@
--- ============================================
--- SEED: member_role
--- ============================================
+-- Seeds demo members, products, and sales orders.
 INSERT INTO public.member_role (id, name) VALUES
 (1, 'ADMIN'),
 (2, 'USER');
 
 SELECT setval('public.member_role_id_seq', 2, true);
 
--- ============================================
--- SEED: member
--- Passwords are bcrypt hashes of 'Password1!'
--- ============================================
 INSERT INTO public.member (id, username, email, dob, password, role, gender) VALUES
 (1,  'admin',        'admin@shop.com',        '1985-03-15', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, 'M'),
 (2,  'johnsmith',    'john@example.com',      '1995-06-20', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'M'),
@@ -29,9 +23,6 @@ INSERT INTO public.member (id, username, email, dob, password, role, gender) VAL
 
 SELECT setval('public.member_id_seq', 14, true);
 
--- ============================================
--- SEED: product (Stainless Steel Bottles)
--- ============================================
 INSERT INTO public.product (id, name, description, unit_price, stock_quantity, country, product_type, image_url, manufactured_on) VALUES
 (1,  'HydroMax Classic 500ml',         'A sleek 500ml single-wall stainless steel bottle, perfect for everyday hydration. Lightweight and durable with a leak-proof lid.',                                          18.90,  150, 'Singapore', 'Classic Bottle',     '/images/product.png', '2024-01-15 08:00:00'),
 (2,  'HydroMax Insulated 750ml',       'Double-wall vacuum insulated 750ml bottle. Keeps drinks cold for 24 hours and hot for 12 hours. Features a wide-mouth opening for easy filling.',                         34.90,  120, 'Singapore', 'Insulated Bottle',   '/images/product.png', '2024-02-10 09:00:00'),
@@ -56,9 +47,6 @@ INSERT INTO public.product (id, name, description, unit_price, stock_quantity, c
 
 SELECT setval('public.product_id_seq', 20, true);
 
--- ============================================
--- SEED: sale_order
--- ============================================
 INSERT INTO public.sale_order (id, member_id, order_datetime, status) VALUES
 (1,  2,  '2025-01-05 10:30:00', 'COMPLETED'),
 (2,  3,  '2025-01-08 14:15:00', 'COMPLETED'),
@@ -94,9 +82,6 @@ INSERT INTO public.sale_order (id, member_id, order_datetime, status) VALUES
 
 SELECT setval('public.sale_order_id_seq', 31, true);
 
--- ============================================
--- SEED: sale_order_item
--- ============================================
 INSERT INTO public.sale_order_item (id, sale_order_id, product_id, quantity) VALUES
 (1,  1,  1,  2),
 (2,  1,  5,  1),

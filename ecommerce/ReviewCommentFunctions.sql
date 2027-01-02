@@ -1,9 +1,5 @@
 -- CA1 database functions for reviews and comments.
--- Add one function at a time, then test each directly in pgAdmin.
 
--- Create a review only when this member has a completed order containing
--- the selected product. The application must pass the authenticated
--- member ID from req.user, not a member ID supplied by the browser form.
 CREATE OR REPLACE FUNCTION public.create_review(
     p_member_id INTEGER,
     p_product_id INTEGER,
@@ -53,7 +49,6 @@ BEGIN
 END;
 $$;
 
--- Retrieve a member's reviews with the product name for display.
 CREATE OR REPLACE FUNCTION public.get_reviews(
     p_member_id INTEGER
 )
@@ -89,7 +84,6 @@ BEGIN
 END;
 $$;
 
--- Update a review only when it belongs to the member making the request.
 CREATE OR REPLACE FUNCTION public.update_review(
     p_review_id INTEGER,
     p_member_id INTEGER,
@@ -138,7 +132,6 @@ BEGIN
 END;
 $$;
 
--- Delete a review only when it belongs to the member making the request.
 CREATE OR REPLACE FUNCTION public.delete_review(
     p_review_id INTEGER,
     p_member_id INTEGER
@@ -174,7 +167,6 @@ BEGIN
 END;
 $$;
 
--- Create a top-level comment or a reply on a review.
 CREATE OR REPLACE FUNCTION public.create_comment(
     p_review_id INTEGER,
     p_member_id INTEGER,
@@ -260,7 +252,6 @@ BEGIN
 END;
 $$;
 
--- Retrieve a review's comments in creation order, including reply links.
 CREATE OR REPLACE FUNCTION public.get_comments(
     p_review_id INTEGER
 )

@@ -49,30 +49,41 @@ function renderProducts(products) {
   grid.innerHTML = products.map((p) => {
     const stockClass = p.stockQuantity === 0 ? "out" : p.stockQuantity < 20 ? "low" : "";
     const stockLabel = p.stockQuantity === 0 ? "Out of Stock" : `${p.stockQuantity} in stock`;
+    const encodedProductName = encodeURIComponent(p.name).replace(/'/g, "%27");
     return `
       <div class="product-card">
         <div class="product-image-wrapper">
           <div class="product-image-placeholder">🍶</div>
-          <span class="product-type-badge">${p.productType || "Bottle"}</span>
+          <span class="product-type-badge">${escapeHtml(p.productType || "Bottle")}</span>
         </div>
         <div class="product-body">
-          <div class="product-name">${p.name}</div>
-          <div class="product-description">${p.description || "No description available."}</div>
-          <div class="product-country">🌏 Made in ${p.country || "N/A"}</div>
+          <div class="product-name">${escapeHtml(p.name)}</div>
+          <div class="product-description">${escapeHtml(p.description || "No description available.")}</div>
+          <div class="product-country">🌏 Made in ${escapeHtml(p.country || "N/A")}</div>
           <div class="product-meta">
             <span class="product-price">S$${parseFloat(p.unitPrice).toFixed(2)}</span>
             <span class="product-stock ${stockClass}">${stockLabel}</span>
           </div>
-          <button class="btn-review" onclick="goToReview(${p.id}, '${encodeURIComponent(p.name)}')">
+          <button class="btn-review" onclick="goToReview(${p.id}, '${encodedProductName}')">
             ✍️ Write a Review
           </button>
-          <button class="btn-discussion" onclick="goToProductReviews(${p.id}, '${encodeURIComponent(p.name)}')">
+          <button class="btn-discussion" onclick="goToProductReviews(${p.id}, '${encodedProductName}')">
             Read Reviews and Comments
           </button>
           <section class="product-discussion hidden" id="discussion-${p.id}" aria-live="polite"></section>
         </div>
       </div>`;
   }).join("");
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
 }
 
 function filterProducts() {

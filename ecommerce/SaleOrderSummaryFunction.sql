@@ -1,3 +1,4 @@
+-- Defines the admin sales order summary function.
 DROP FUNCTION IF EXISTS public.get_sale_order_summary(
     DATE,
     DATE,

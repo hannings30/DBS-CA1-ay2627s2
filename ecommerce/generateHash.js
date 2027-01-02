@@ -1,4 +1,4 @@
-// generateHash.js
+// Generates a bcrypt hash for a password.
 const bcrypt = require("bcrypt");
 
 async function generateHash() {

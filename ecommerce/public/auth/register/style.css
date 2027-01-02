@@ -22,7 +22,7 @@ body {
   gap: 20px;
 }
 
-/* Brand */
+
 .brand {
   text-align: center;
   color: #fff;
@@ -45,7 +45,7 @@ body {
   margin-top: 4px;
 }
 
-/* Card */
+
 .card {
   background: #fff;
   border-radius: 12px;
@@ -65,7 +65,7 @@ body {
   margin-bottom: 24px;
 }
 
-/* Form */
+
 .form-group {
   margin-bottom: 16px;
 }
@@ -103,7 +103,7 @@ select:focus {
   margin-top: 4px;
 }
 
-/* Button */
+
 .btn-primary {
   width: 100%;
   padding: 13px;
@@ -133,7 +133,7 @@ select:focus {
   transform: none;
 }
 
-/* Login Link */
+
 .login-link {
   text-align: center;
   margin-top: 18px;
@@ -151,7 +151,7 @@ select:focus {
   text-decoration: underline;
 }
 
-/* Message */
+
 .message {
   padding: 11px 14px;
   border-radius: 8px;
